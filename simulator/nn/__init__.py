@@ -1,0 +1,1 @@
+"""Stop-point candidate generation."""

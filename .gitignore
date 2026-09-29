@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+.pytest_cache/
+.ipynb_checkpoints/
+
+# generated data and training outputs
+data/
+results/
+banks/
+checkpoints/trained/
+*.log
