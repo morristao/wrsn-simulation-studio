@@ -1,0 +1,8 @@
+{
+  "created_date": "2026-10-16",
+  "timezone": "Asia/Taipei",
+  "source_repository": "../LP-BTS",
+  "source_commit": "0a5bd7b3472aa62f78fdcd05679a48e9fc754cb8",
+  "initial_runtime_scope": "single-charger LP-BTS; multi-charger not implemented",
+  "copy_method": "git clone --no-hardlinks; origin removed"
+}
