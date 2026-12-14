@@ -1,0 +1,2 @@
+# Python CSV exports use CRLF; preserve artifact bytes and allow their line endings.
+*.csv whitespace=cr-at-eol

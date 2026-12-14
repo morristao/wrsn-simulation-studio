@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Taipei",
+  "source_commit": "2978dc29dc9a7d6f83e9c3bfab24cb854598a931",
+  "source_state": "Existing uncommitted work plus this deployment; not a clean-commit reproduction claim.",
+  "platform": "Docker Desktop / Linux arm64 containers",
+  "kind": "v0.27.0",
+  "kubernetes": "v1.32.2",
+  "kubectl": "v1.32.2",
+  "postgresql": "17.12",
+  "tests": {
+    "passed": 28,
+    "skipped": 0,
+    "files": [
+      "tests/test_release.py",
+      "tests/test_monitor.py",
+      "tests/test_settings.py",
+      "tests/test_jobs.py"
+    ]
+  },
+  "checks": [
+    "Kustomize rendering",
+    "kubectl server-side dry-run",
+    "Python py_compile",
+    "git diff --check"
+  ],
+  "images": {
+    "wrsn-monitor:k8s-v1": "sha256:5334cbfe81b117e6f0f330c70787ddaa16d3916d01efce18a0bd7a37cd0989ff",
+    "wrsn-monitor:k8s-v2": "sha256:dc4f707b4101cf95c775c971b49dcc806168edda96a9e3a648b628e839c68e5a",
+    "wrsn-frontend:k8s-v1": "sha256:5aa8a05cd35c5099c23c53c04dd6e4687d7551ff3a90c2f112bf2dc20869aef1"
+  },
+  "runtime_input_file_count": 71,
+  "runtime_inputs_sha256": "07e6d95cc35901d7a187317f5a44cf6b12f10cfaad4f75b4991f14139e0ee208",
+  "runtime_hash_format": "SHA256 of sorted UTF-8 path + NUL + file SHA256 hex + newline; runtime Python/SQL/HTML/JS plus requirements, Dockerfiles, frontend files and frozen checkpoints.",
+  "deployment_files_sha256": {
+    "k8s/backend.yaml": "44a27deae211595170cad359bff485af105035780e1da2ee936f255d1c645aec",
+    "k8s/config.yaml": "3c3e4455ec611558d307e77c8d12f6d5afffa0054a4694892f8557a53e32e04d",
+    "k8s/frontend.yaml": "cafd2e9816225443513d7f9493d84b33d64ecb74bf60c00ff3549efed46ba553",
+    "k8s/kustomization.yaml": "20d2586733ee584451bf7ef5f06437a772dfaeddb523bc7f0940f5fa006f5c15",
+    "k8s/namespace.yaml": "d0a4cdd91a1b71d92631434566a6a1b83bc4357cd9bd80040c7f4c17021fbeda",
+    "k8s/nginx.conf": "905abe7a3960f539c4caab4d305e985d826c06fb58a2f7f38b24a79609403b19",
+    "k8s/postgres.yaml": "67730374d803a0da6fe93d6bf44689727942af7d1ad97529259179c9c11873dc",
+    "scripts/check_kubernetes.py": "122e3c8e7b00191a0ee72cbe7bce5e564f3cdd792ca3edec00c0073c1b8102d3",
+    "scripts/k8s_local.py": "5524be232a54d7f2060989ff96546bb4a669727ec96ff2b9748520d8da1ee06c"
+  },
+  "exercise": {
+    "check": "passed",
+    "seed": 603,
+    "horizon": 1,
+    "edge_budget": 8,
+    "profile_id": "6f48d345-c942-44e1-96f7-861afe6db89b",
+    "job_id": "2dea7c74-f679-4a58-bcfd-8933d64ae3b1",
+    "exercise": true,
+    "original_image_ids": [
+      "sha256:7a701cfb1b5da4eb6edb1f3e7d997fb443fc27f5e83d8ba5a413ca82456dd950"
+    ],
+    "api_replacement": {
+      "deleted": "api-579d769b96-27j54",
+      "old_uid": "3135eef8-cefd-4a7e-b72a-24e362a7d0ce",
+      "ready_pods": [
+        "api-579d769b96-4hqzn",
+        "api-579d769b96-krvl4"
+      ]
+    },
+    "rollout_image": "wrsn-monitor:k8s-v2",
+    "rollout_image_ids": [
+      "sha256:b133341f3cb3792da0e86b2598aa52eedf59896bd176a4db1d1f756d74acdf27"
+    ],
+    "rollback_image": "wrsn-monitor:k8s-v1",
+    "api_traffic": {
+      "successful": 267,
+      "errors": []
+    },
+    "db_replacement": {
+      "deleted": "postgres-6d4648d8dd-dhw5c",
+      "old_uid": "3fdf7ecd-8eec-433e-b055-c148ce198338",
+      "ready_pods": [
+        "postgres-6d4648d8dd-p5x82"
+      ]
+    },
+    "db_recovery_http_statuses": [],
+    "db_recovery_wait_seconds": 0.029,
+    "persistence_after_db_replacement": true,
+    "job_after_db_replacement": "d844c462-541f-4085-9691-ac650b92368c"
+  },
+  "initial_observation": "First DB replacement verification returned HTTP 503 while old pool connections were discarded. Post-DB check now records temporary 502/503/504 and waits at most 60s; API-only traffic still requires zero sampled errors.",
+  "limits": [
+    "Packaging-only v2 label; same application functionality.",
+    "Single-node local lab; one PostgreSQL replica, no DB failover.",
+    "No long-running job recovery or power-loss validation.",
+    "No browser interaction QA; HTTP, proxy, API, real workers and persistence verified."
+  ]
+}

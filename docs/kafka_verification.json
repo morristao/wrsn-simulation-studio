@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-05",
+  "source_commit": "2978dc29dc9a7d6f83e9c3bfab24cb854598a931",
+  "working_tree": "uncommitted implementation with pre-existing user changes; hashes identify tested files",
+  "python": "3.11.16",
+  "confluent_kafka": "2.16.2",
+  "psycopg": "3.3.9",
+  "broker_image": "apache/kafka:4.1.2",
+  "postgres_image": "postgres:17",
+  "pytest": {
+    "command": "python -m pytest tests/test_job_events.py tests/test_jobs.py tests/test_settings.py tests/test_monitor.py tests/test_release.py -q",
+    "passed": 39,
+    "skipped": 0,
+    "seconds": 13.44,
+    "real_postgresql": true,
+    "real_kafka": true,
+    "isolation": "unique disposable PostgreSQL schemas and Kafka test topics"
+  },
+  "compose_e2e": {
+    "command": "python scripts/check_kafka_events.py",
+    "check": "passed",
+    "job_id": "8499013c-8877-4c34-96b4-1c9ffbf6b01c",
+    "seed": 603,
+    "horizon": 1,
+    "edge_budget": 8,
+    "interval": 0.01,
+    "observed_deliveries": 2,
+    "completed_before_resend": 2,
+    "completed_after_resend": 2,
+    "application_group_offset_verified": true
+  },
+  "limits": [
+    "Local single-broker development deployment, replication factor 1",
+    "No long-running load, multi-broker failover, TLS/SASL or Kubernetes Kafka validation",
+    "No changes to simulation physics or frozen checkpoints"
+  ],
+  "sha256": {
+    "monitor/migrations/003_job_events.sql": "5d7b5f0407d3d7334c6c5e01a41e131497ddecf86abd5d5d1c6b8efdb5df3fbb",
+    "monitor/job_events.py": "17c7e8aa1742a04d11807d92334a36039e8fd3d8f6b01f0a5215baa444fbd096",
+    "monitor/database.py": "58f174a9dd9993f5723d4fc16a8601be6b943995c213dc56e9c1aac89fccf19d",
+    "monitor/jobs.py": "43fe037108bda83135561bb8e033218827c9b7b602216ac2a895b4ee8e2440ff",
+    "monitor/jobs_api.py": "2b0e57b8f810fdfd0758241bb16e143986e4c9bd619b89e895eca07101533978",
+    "scripts/task_events.py": "aaa9c1e127704b06bd555953cbc52b86669484db0ebdd9630e10d992a1ddfab5",
+    "scripts/check_kafka_events.py": "6b6bdaf6abaa2e4ef187045b0e2057010f1dae356e7bc9b8fa6f4a511d82ed86",
+    "tests/test_job_events.py": "0ae4fffe9a8368094c50660a237464754b1f561b74f2c63f53ec55b674990492",
+    "compose.yaml": "ec6e0a7239dc257ac559ab28bc8b09cc8ce8e524315221f88daeec110ac83fec",
+    "docker/Dockerfile": "7e3ff041240ccc43c7ca252bde65484508a52afda18f659e61eed494a7a34ee7",
+    "docker/frontend/app.js": "cc77be205a2dabd3668d1502ff05aa3eb679115b0acf0e5d045813ad70196a08",
+    "docker/frontend/index.html": "d1f5f74083ca1a87ce6efa230d93b32fef5c7bee97e755d0301ed2a77967c69b",
+    ".dockerignore": "8536d7b9729590e20078e1672dc66e961b3099ddc1591591d3a3cb91886e0ffd",
+    "requirements-monitor.txt": "d59e0b5a01f7cc0f5b072b4256c88db6566f2bea6acaed71030ae2f8672fd777"
+  }
+}

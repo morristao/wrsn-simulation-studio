@@ -1,0 +1,206 @@
+{
+  "date": "2026-10-18",
+  "source_commit": "2978dc29dc9a7d6f83e9c3bfab24cb854598a931",
+  "implementation_sha256": "a0c0bf1d62fb75988185f83a8f190935c74ffe44e1f57ac3c031830ded933a57",
+  "selector_sha256": "fea381d3583f2c4047156fdac613dbaefe44a8c4d21f0ab85f406956a0a25106",
+  "selected_epoch": 54,
+  "validation_at_selected_epoch": {
+    "epoch": 54,
+    "train_loss": 0.4358067317969269,
+    "val_loss": 0.5524512405196825,
+    "observed_teacher_positive_mass_recall32": 0.18229166666666666
+  },
+  "parameters": 4801,
+  "episode_counts": {
+    "train": 12,
+    "validation": 4,
+    "test": 4
+  },
+  "record_counts": {
+    "train": 36,
+    "validation": 12,
+    "test": 12
+  },
+  "replays": 32,
+  "matched_states": 8,
+  "retrieval": [
+    {
+      "split": "train",
+      "family": "uniform",
+      "states": 18,
+      "candidates_mean": 1139.3333333333333,
+      "positive_positions_mean": 13.666666666666666,
+      "recall32_mean": 0.2621527777777778,
+      "uniform_without_replacement_expected_recall32_mean": 0.028336129239685235
+    },
+    {
+      "split": "train",
+      "family": "clustered",
+      "states": 18,
+      "candidates_mean": 2295.6666666666665,
+      "positive_positions_mean": 15.777777777777779,
+      "recall32_mean": 0.2569444444444444,
+      "uniform_without_replacement_expected_recall32_mean": 0.014020791089606783
+    },
+    {
+      "split": "validation",
+      "family": "uniform",
+      "states": 6,
+      "candidates_mean": 1088.1666666666667,
+      "positive_positions_mean": 14.833333333333334,
+      "recall32_mean": 0.22395833333333334,
+      "uniform_without_replacement_expected_recall32_mean": 0.029679698507035234
+    },
+    {
+      "split": "validation",
+      "family": "clustered",
+      "states": 6,
+      "candidates_mean": 2102.8333333333335,
+      "positive_positions_mean": 16.166666666666668,
+      "recall32_mean": 0.140625,
+      "uniform_without_replacement_expected_recall32_mean": 0.015286844074666526
+    },
+    {
+      "split": "test",
+      "family": "uniform",
+      "states": 6,
+      "candidates_mean": 1182.5,
+      "positive_positions_mean": 11.333333333333334,
+      "recall32_mean": 0.140625,
+      "uniform_without_replacement_expected_recall32_mean": 0.02719641657030795
+    },
+    {
+      "split": "test",
+      "family": "clustered",
+      "states": 6,
+      "candidates_mean": 2308.1666666666665,
+      "positive_positions_mean": 15.5,
+      "recall32_mean": 0.09375,
+      "uniform_without_replacement_expected_recall32_mean": 0.01393512437799766
+    }
+  ],
+  "matched_search": [
+    {
+      "family": "uniform",
+      "variant": "release",
+      "states": 4,
+      "seconds_mean": 19.595396031392738,
+      "paired_time_ratio_mean": 1.0,
+      "paired_time_ratio_median": 1.0,
+      "teacher_recall_mean": 0.0,
+      "simulation_depth_pooled": 2.1611286919831225,
+      "depth_ge4_fraction": 0.0145042194092827,
+      "policy_calls_mean": 152.0,
+      "critic_calls_mean": 949.0
+    },
+    {
+      "family": "uniform",
+      "variant": "control",
+      "states": 4,
+      "seconds_mean": 5.437007416738197,
+      "paired_time_ratio_mean": 0.28170849232285383,
+      "paired_time_ratio_median": 0.28039172929275546,
+      "teacher_recall_mean": 0.015625,
+      "simulation_depth_pooled": 2.2999438832772165,
+      "depth_ge4_fraction": 0.013748597081930415,
+      "policy_calls_mean": 213.0,
+      "critic_calls_mean": 892.0
+    },
+    {
+      "family": "uniform",
+      "variant": "learned",
+      "states": 4,
+      "seconds_mean": 4.188532604253851,
+      "paired_time_ratio_mean": 0.21530328108563285,
+      "paired_time_ratio_median": 0.2284649555947089,
+      "teacher_recall_mean": 0.15625,
+      "simulation_depth_pooled": 3.6572958500669346,
+      "depth_ge4_fraction": 0.4890673806336457,
+      "policy_calls_mean": 246.5,
+      "critic_calls_mean": 540.25
+    },
+    {
+      "family": "uniform",
+      "variant": "oracle",
+      "states": 4,
+      "seconds_mean": 4.11622738535516,
+      "paired_time_ratio_mean": 0.21208030007784107,
+      "paired_time_ratio_median": 0.1995124858442668,
+      "teacher_recall_mean": 1.0,
+      "simulation_depth_pooled": 3.873345935727788,
+      "depth_ge4_fraction": 0.5737240075614367,
+      "policy_calls_mean": 243.75,
+      "critic_calls_mean": 530.0
+    },
+    {
+      "family": "clustered",
+      "variant": "release",
+      "states": 4,
+      "seconds_mean": 37.543091927072965,
+      "paired_time_ratio_mean": 1.0,
+      "paired_time_ratio_median": 1.0,
+      "teacher_recall_mean": 0.0,
+      "simulation_depth_pooled": 2.1383089770354906,
+      "depth_ge4_fraction": 0.009394572025052192,
+      "policy_calls_mean": 145.5,
+      "critic_calls_mean": 959.0
+    },
+    {
+      "family": "clustered",
+      "variant": "control",
+      "states": 4,
+      "seconds_mean": 5.8149144479539245,
+      "paired_time_ratio_mean": 0.1688528621702421,
+      "paired_time_ratio_median": 0.1684613953473852,
+      "teacher_recall_mean": 0.046875,
+      "simulation_depth_pooled": 2.364291895010095,
+      "depth_ge4_fraction": 0.0698009806749351,
+      "policy_calls_mean": 199.5,
+      "critic_calls_mean": 867.75
+    },
+    {
+      "family": "clustered",
+      "variant": "learned",
+      "states": 4,
+      "seconds_mean": 4.74244760395959,
+      "paired_time_ratio_mean": 0.13849788446017688,
+      "paired_time_ratio_median": 0.13652599111589775,
+      "teacher_recall_mean": 0.109375,
+      "simulation_depth_pooled": 3.350081699346405,
+      "depth_ge4_fraction": 0.41544117647058826,
+      "policy_calls_mean": 236.5,
+      "critic_calls_mean": 613.0
+    },
+    {
+      "family": "clustered",
+      "variant": "oracle",
+      "states": 4,
+      "seconds_mean": 3.896909104078077,
+      "paired_time_ratio_mean": 0.11391437875897624,
+      "paired_time_ratio_median": 0.11317897472204032,
+      "teacher_recall_mean": 1.0,
+      "simulation_depth_pooled": 4.403546480386889,
+      "depth_ge4_fraction": 0.6931757119828049,
+      "policy_calls_mean": 215.75,
+      "critic_calls_mean": 466.25
+    }
+  ],
+  "learned_vs_control": [
+    {
+      "family": "uniform",
+      "learned_vs_control_recall_pp": 14.0625,
+      "learned_vs_control_time_ratio": 0.7692814013410906,
+      "learned_vs_control_depth_delta": 1.3996812690092866
+    },
+    {
+      "family": "clustered",
+      "learned_vs_control_recall_pp": 6.25,
+      "learned_vs_control_time_ratio": 0.8157487774073067,
+      "learned_vs_control_depth_delta": 1.0158939775939761
+    }
+  ],
+  "closed_loop_trained_evaluation": false,
+  "teacher_seconds_total": 1025.9777477970347,
+  "collection_fallbacks": 0,
+  "analysis_sha256": "b3c5dffecda1594f9d09907821c0620fb0f9d8acafa79b0feaf7c9a600eb4221"
+}

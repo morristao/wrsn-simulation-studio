@@ -1,0 +1,83 @@
+{
+  "schema": "stagnation_generalization_summary_v1",
+  "date": "2026-10-18",
+  "source_commit": "2978dc29dc9a7d6f83e9c3bfab24cb854598a931",
+  "runner": "scripts/run_stagnation_generalization.py",
+  "runner_sha256": "9b08a1a57c1ce16b8399439618d50b8d41dd37d5236887f7dce8ced4b41f28ef",
+  "diagnosis_rule_sha256": "cd978a4601ccc8380c00f8113b89dab88fbdd96be580b791ab472d2ab2dcd057",
+  "report_sha256": "67579beb628d452de584c260eff746bd782b9bee85aaac9fd7eac4e0cb12e22a",
+  "selector_sha256": "fea381d3583f2c4047156fdac613dbaefe44a8c4d21f0ab85f406956a0a25106",
+  "policy_sha256": "0ce2ab972f121ca9b2581aeabf0f2bf1fcf65c605fc8f761943a778405b7ab74",
+  "critic_sha256": "0153e2560ea6aaf324ad9492fd3a90a2c4c4aec61e7e50a052f90e5d68d2d51c",
+  "protocol": {
+    "edge_budget": 2048,
+    "pool_size": 8,
+    "depth_ceiling": 16,
+    "filter": {
+      "mean_energy_ratio_min": 0.99,
+      "projected_sensor_energy_gain_max_j": 5.0
+    },
+    "early_stop": {
+      "same_action_decisions": 5,
+      "max_sim_time_advance_seconds": 5.0
+    },
+    "caps_seconds": {
+      "uniform": 1300,
+      "clustered": 2600
+    }
+  },
+  "cases": [
+    {
+      "family": "uniform",
+      "seed": 703,
+      "variant": "node8",
+      "status": "repeat_loop_diagnostic",
+      "sim_time": 1051.3265816185176,
+      "decisions": 13,
+      "wall_seconds": 251.71,
+      "partial_alive_fraction": 1.0,
+      "initial_state_sha256": "e4c9a9d9f9f29172a224ecc1a48515c5a9393e5597c51f0e91b4aed31d5387e8",
+      "result_sha256": "35049f236802f85c994416c39be78cc49849c78b19bd35123c5251da5d18fdac"
+    },
+    {
+      "family": "uniform",
+      "seed": 703,
+      "variant": "filtered5j",
+      "status": "horizon",
+      "sim_time": 1346.9217840530143,
+      "decisions": 6,
+      "wall_seconds": 115.434,
+      "partial_alive_fraction": 1.0,
+      "initial_state_sha256": "e4c9a9d9f9f29172a224ecc1a48515c5a9393e5597c51f0e91b4aed31d5387e8",
+      "result_sha256": "837d2401829cc2d16f5351df278cbd1a3361f2104d18cfd63b794f223f449b83"
+    },
+    {
+      "family": "clustered",
+      "seed": 903,
+      "variant": "node8",
+      "status": "repeat_loop_diagnostic",
+      "sim_time": 2501.6599014732806,
+      "decisions": 15,
+      "wall_seconds": 458.31,
+      "partial_alive_fraction": 0.996,
+      "initial_state_sha256": "258a15c83a3e50839d741758353fdfbc1e377f5ded8f8cf226d1cb1dfef5740f",
+      "result_sha256": "99fc7d1faef2f0d2fdcd9c5b22e7ce929677c1fa96bdb66520daacc38eee5242"
+    },
+    {
+      "family": "clustered",
+      "seed": 903,
+      "variant": "filtered5j",
+      "status": "horizon",
+      "sim_time": 2876.8031195770527,
+      "decisions": 12,
+      "wall_seconds": 386.886,
+      "partial_alive_fraction": 0.996,
+      "initial_state_sha256": "258a15c83a3e50839d741758353fdfbc1e377f5ded8f8cf226d1cb1dfef5740f",
+      "result_sha256": "d9487bb43c7b6ba5980e7760ddfba1c2f97a23f062c05b402dceaa8858f52b7e"
+    }
+  ],
+  "reference_hashes": {
+    "uniform_703": "3d239746924cba06119c8aa00c5796bd6bd41cd6c9d9dcf52f313aca32eb8711",
+    "clustered_903": "2d9191d227c2befde07a2d55ad1a036937d2df3fa0bdc768704683db33127e46"
+  }
+}

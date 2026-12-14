@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant" data-platform="jobs">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WRSN 任務平台</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#101823;color:#e9f1fb}*{box-sizing:border-box}body{max-width:1200px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;gap:20px;align-items:center}h1{font-size:1.7rem;margin:0}p{color:#b4c5d8}button{font:inherit;background:#20344b;color:inherit;border:1px solid #48617e;border-radius:8px;padding:8px 16px;cursor:pointer}button:disabled{opacity:.5}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.card,figure{background:#172536;border:1px solid #30445b;border-radius:12px;padding:18px;margin:0}.label{color:#b4c5d8;font-size:.9rem}.value{font-size:1.5rem;font-variant-numeric:tabular-nums}main{display:grid;grid-template-columns:2fr 1fr;gap:16px}canvas{width:100%;display:block}#map{aspect-ratio:1}#chart{aspect-ratio:1.6}figcaption{margin-top:12px;color:#b4c5d8}#details{overflow-wrap:anywhere;font-size:.9rem}#notice{color:#ffd18a}#cars{padding-left:20px}@media(max-width:760px){body{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}main{grid-template-columns:1fr}header{align-items:flex-start}}
+.settings{margin-top:28px}.settings-layout{display:grid;grid-template-columns:1fr 2fr;gap:20px}.settings label{display:block;margin:8px 0}.settings input,.settings textarea{display:block;width:100%;font:inherit;background:#101823;color:inherit;border:1px solid #48617e;border-radius:6px;padding:8px}.settings fieldset{border:0;padding:0;min-width:0}.settings nav{display:flex;gap:8px;flex-wrap:wrap}#settings-list{display:grid;gap:8px;margin:12px 0}#settings-command{white-space:pre-wrap;overflow-wrap:anywhere}#settings-message{color:#ffd18a}@media(max-width:760px){.settings-layout{grid-template-columns:1fr}}
+</style>
+<header><div><h1>WRSN 任務平台</h1><p>LP-BTS · 單充電器 · 設定、執行、回放與復原</p></div><button id="refresh-jobs">重新整理任務</button></header>
+<div role="status" aria-live="polite" id="connection">請提交或選取任務</div>
+<section class="card settings">
+<h2>任務歷史與疑似卡住任務</h2>
+<label><input id="stalled-only" type="checkbox" style="display:inline;width:auto">只列出執行超過門檻的任務（不代表已死亡）</label>
+<label>門檻（秒）<input id="stalled-seconds" type="number" value="900" min="1" max="2147483647"></label>
+<div id="jobs" aria-label="任務列表"></div>
+<nav><button id="jobs-prev">上一頁</button><span id="jobs-page"></span><button id="jobs-next">下一頁</button></nav>
+<p id="job-summary" style="white-space:pre-wrap;overflow-wrap:anywhere">尚未選取任務</p>
+<p id="statistics">讀取統計中…</p>
+</section>
+<section class="stats" aria-label="模擬摘要">
+<div class="card"><div class="label">所選快照狀態</div><div class="value" id="status">準備中</div></div>
+<div class="card"><div class="label">模擬時間（秒）</div><div class="value" id="time">—</div></div>
+<div class="card"><div class="label">存活感測器</div><div class="value" id="alive">—</div></div>
+<div class="card"><div class="label">距最近查詢（秒）</div><div class="value" id="age">—</div></div>
+</section>
+<p id="notice">畫面依離散事件狀態更新；搜尋期間，模擬時間可能暫停前進。</p>
+<section class="card" style="margin:16px 0">
+<button id="view-live">跟隨最新快照</button><button id="play">播放回放</button><button id="download">下載抽樣回放</button>
+<label>回放位置 <input id="timeline" type="range" min="0" max="0" value="0" disabled style="width:100%"></label>
+<span id="frame-position">尚無快照</span>
+</section>
+<main><figure><canvas id="map" width="800" height="800" role="img" aria-label="感測器與充電車位置圖"></canvas><figcaption>綠：存活（亮度表示電量） · 灰：死亡 · 橘色方塊：充電車與充電範圍。位置呈現事件邊界狀態。</figcaption></figure>
+<aside><figure><div>存活比例（收到的快照）</div><canvas id="chart" width="600" height="375" role="img" aria-label="存活比例抽樣曲線"></canvas><figcaption>僅供監控；快照可能合併，此圖不作為正式 Alive-AUC 計算。</figcaption></figure><h2>充電車</h2><ul id="cars"></ul><h2>實驗資訊</h2><div id="details">等待模擬初始化…</div></aside></main>
+<section class="card settings" aria-labelledby="settings-title">
+<h2 id="settings-title">模擬設定 · PostgreSQL</h2>
+<p>載入或編輯參數後可直接提交任務。儲存與提交分開；修改設定不會改變歷史任務的設定快照。</p>
+<div class="settings-layout"><div>
+<nav><button type="button" id="settings-new">新增設定</button><button type="button" id="settings-refresh">重新整理列表</button></nav>
+<div id="settings-list" aria-label="已保存的設定"></div>
+<nav><button type="button" id="settings-prev">上一頁</button><span id="settings-page"></span><button type="button" id="settings-next">下一頁</button></nav>
+</div><form id="settings-form"><fieldset id="settings-fields">
+<label>設定名稱<input name="name" required maxlength="100"></label>
+<label>說明<textarea name="description" maxlength="2000"></textarea></label>
+<label>Seed<input name="seed" type="number" min="0" max="4294967295" step="1" required></label>
+<label>模擬終止時間（秒）<input name="horizon" type="number" min="0.000001" step="any" required></label>
+<label>搜尋 edge budget<input name="edge_budget" type="number" min="1" max="2147483647" step="1" required></label>
+<label>快照最短間隔（實際秒）<input name="interval" type="number" min="0.000001" step="any" required></label>
+<button type="submit">儲存設定</button> <button type="button" id="submit-job">提交模擬任務</button> <button type="button" id="settings-delete" disabled>刪除設定</button>
+</fieldset></form></div>
+<p role="status" aria-live="polite" id="settings-message"></p><p id="settings-command"></p>
+</section>
+
+<section class="card settings" style="margin-top:20px">
+<h2>人工復原與重新送件</h2>
+<p>先選取任務，依 Worker ID 找到所屬程序／容器。停止該 Worker 及模擬子程序，並確認不會繼續運算後，才能標記失敗。時間門檻不是停止證明；此操作不會遠端殺程序。</p>
+<p id="recovery-owner" style="overflow-wrap:anywhere">尚未選取任務</p>
+<label><input id="confirmed-stopped" type="checkbox" style="display:inline;width:auto">我已確認此任務的舊 Worker 與模擬子程序均已停止</label>
+<label>復原原因<textarea id="recovery-reason" maxlength="2000" placeholder="例如：已停止對應容器並確認子程序已結束"></textarea></label>
+<nav><button id="fail-stopped" disabled>標記為失敗</button><button id="retry-job" disabled>以原設定重新送件</button></nav>
+<p id="job-message" role="status" aria-live="polite"></p>
+<details><summary>任務原始資料</summary><pre id="result" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto"></pre></details>
+</section>
+<script src="/settings.js" defer></script>
+<script src="/viewer.js" defer></script>
+<script src="/platform.js" defer></script>
+</html>

@@ -43,8 +43,15 @@ class Simulator:
     def get_sensor_by_id(self, sensor_id):
         return self.sensors_id_map.get(sensor_id)
 
-    def run(self):
-        """Main loop: process events in time order until the horizon."""
+    def run(self, observer=None):
+        """Process events; optional read-only observer sees settled timestamps.
+
+        observer(simulator, phase) receives start/update/completed. Updates occur
+        after all events at the current timestamp, including generated follow-ups.
+        With no observer, the original event ordering and physics are unchanged.
+        """
+        if observer is not None:
+            observer(self, "start")
         while self.event_queue:
             event = heapq.heappop(self.event_queue)
             if event.time_end > self.end_time:
@@ -55,3 +62,8 @@ class Simulator:
             self.current_time = event.time_end
             for ev in event.handle_event(self):
                 self.schedule_event(ev)
+            if observer is not None and (not self.event_queue or
+                                        self.event_queue[0].time_end > self.current_time):
+                observer(self, "update")
+        if observer is not None:
+            observer(self, "completed")

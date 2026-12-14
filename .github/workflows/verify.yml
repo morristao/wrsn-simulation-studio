@@ -1,0 +1,51 @@
+name: Verify WRSN
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      POSTGRES_PASSWORD: wrsn-ci-local-password
+      TEST_DATABASE_URL: postgresql://wrsn:wrsn-ci-local-password@127.0.0.1:5432/wrsn_monitor
+      TEST_KAFKA_BOOTSTRAP_SERVERS: 127.0.0.1:9092
+      DATABASE_URL: postgresql://wrsn:wrsn-ci-local-password@127.0.0.1:5432/wrsn_monitor
+      KAFKA_BOOTSTRAP_SERVERS: 127.0.0.1:9092
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.1'
+          python -m pip install -r requirements-monitor.txt pytest
+          python -m pip check
+      - name: Build and start the complete platform
+        run: docker compose --profile events up -d --build --wait --wait-timeout 180
+      - name: Verify simulation, persistence, concurrency and event delivery
+        run: |
+          python -m pytest -q
+          node tests/test_platform_ui.cjs
+          python scripts/check_compose.py --recreate
+          python scripts/check_kafka_events.py
+      - name: Show service logs on failure
+        if: failure()
+        run: docker compose --profile events logs --tail 100
+      - name: Stop this CI stack
+        if: always()
+        run: docker compose --profile events down

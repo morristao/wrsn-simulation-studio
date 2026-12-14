@@ -1,0 +1,97 @@
+{
+  "schema": "lpbts_s1_fixed_simulation_pilot_summary_v1",
+  "status": "COMPLETE_DEVELOPMENT_PILOT",
+  "date_utc": "2026-11-01",
+  "source_commit": "2978dc29dc9a7d6f83e9c3bfab24cb854598a931",
+  "implementation_sha256": "8d365cc2d5beadcde3df41c8e16e72aa130d16229609877f917a3d6be3cb2ab4",
+  "policy_sha256": "0ce2ab972f121ca9b2581aeabf0f2bf1fcf65c605fc8f761943a778405b7ab74",
+  "critic_sha256": "0153e2560ea6aaf324ad9492fd3a90a2c4c4aec61e7e50a052f90e5d68d2d51c",
+  "scenario_sha256": "d984f517b1603408e2de7882aa77a73dd1c628415fff893b10d41dd34b9bb564",
+  "contract": {
+    "seed": 700,
+    "horizon": 30000.0,
+    "selector": "S1",
+    "simulation_budget_per_decision": 800,
+    "budget_mode": "completed_simulations",
+    "arms": [
+      "sampled32",
+      "all_open"
+    ],
+    "c_puct": 1.5,
+    "max_depth": 16,
+    "root_selection": "most_visit"
+  },
+  "validation": {
+    "complete_runs": 2,
+    "expected_runs": 2,
+    "fallback_count": 0,
+    "decisions_with_wrong_simulation_count": 0,
+    "decisions_with_incomplete_s1_coverage": 0,
+    "normalized_prior_failures": 0
+  },
+  "arms": {
+    "sampled32": {
+      "survival": 0.488,
+      "alive_auc": 0.798889333333386,
+      "movement": 65147.12717988134,
+      "decisions": 102,
+      "episode_wall_seconds": 2114.9111552922986,
+      "mean_decision_seconds": 20.72263725490197,
+      "mean_s1_candidates": 113.72549019607843,
+      "mean_search_edges": 20.470588235294116,
+      "mean_root_touched": 20.352941176470587,
+      "mean_completed_simulations": 800.0,
+      "mean_edge_traversals": 2184.5,
+      "mean_transition_calls": 793.6862745098039,
+      "mean_leaf_depth": 2.730625,
+      "mean_max_depth": 5.264705882352941
+    },
+    "all_open": {
+      "survival": 0.48,
+      "alive_auc": 0.7972640000000013,
+      "movement": 86834.92887761904,
+      "decisions": 144,
+      "episode_wall_seconds": 2815.645134499762,
+      "mean_decision_seconds": 19.54456944444444,
+      "mean_s1_candidates": 113.09027777777777,
+      "mean_search_edges": 113.09027777777777,
+      "mean_root_touched": 68.97916666666667,
+      "mean_completed_simulations": 800.0,
+      "mean_edge_traversals": 1939.8958333333333,
+      "mean_transition_calls": 794.0972222222222,
+      "mean_leaf_depth": 2.424869791666667,
+      "mean_max_depth": 4.770833333333333
+    }
+  },
+  "all_open_minus_sampled32": {
+    "survival": -0.008000000000000007,
+    "alive_sensors": -2,
+    "alive_auc": -0.0016253333333846598,
+    "movement": 21687.801697737697,
+    "movement_percent": 33.29049589225064,
+    "decision_count": 42,
+    "mean_decision_seconds_percent": -5.68493187409751,
+    "episode_wall_seconds_percent": 33.13302203990769,
+    "mean_leaf_depth_percent": -11.197261005569526,
+    "mean_root_touched_ratio": 3.389149807321773
+  },
+  "artifacts": {
+    "manifest": {
+      "path": "results/s1_fixed_simulation_comparison_v1_episode/manifest.json",
+      "sha256": "7477e6d0c1a9252eb60bfc39ba599f201c2894428cf1501b9fdea048c7a07c03"
+    },
+    "raw_summary": {
+      "path": "results/s1_fixed_simulation_comparison_v1_episode/summary.json",
+      "sha256": "71ac426775441d148f7b7b49afa57d77744dbf61581563fd5095143285a42671"
+    },
+    "sampled32_run": {
+      "path": "results/s1_fixed_simulation_comparison_v1_episode/runs/seed700_sampled32.json",
+      "sha256": "a36baa83b4ad782cf524c540ed5c20a88362c5a3eb93bbbcbde14e77f65cb53d"
+    },
+    "all_open_run": {
+      "path": "results/s1_fixed_simulation_comparison_v1_episode/runs/seed700_all_open.json",
+      "sha256": "d56320d8857fb6d9bc6982b7ba1d83a90cecf6ce7da50c6f3e55296f68d63dd9"
+    }
+  },
+  "interpretation": "At 800 completed simulations on development seed 700, all-open widened root exploration but reduced mean depth and did not improve survival or alive-AUC. This single-seed pilot is diagnostic evidence only."
+}

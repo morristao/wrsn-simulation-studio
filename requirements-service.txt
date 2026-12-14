@@ -1,0 +1,5 @@
+# API, migrations and event processes: intentionally no simulator/torch dependency.
+aiohttp>=3.14.0,<4
+psycopg[binary]>=3.2,<4
+psycopg-pool>=3.2,<4
+confluent-kafka>=2.6,<3

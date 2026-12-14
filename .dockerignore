@@ -1,0 +1,24 @@
+# Allow runtime inputs only; never send experiments or secrets to the builder.
+**
+!requirements.txt
+!requirements-monitor.txt
+!requirements-service.txt
+!docker/
+!docker/**
+!lpbts/
+!lpbts/*.py
+!simulator/
+!simulator/**
+!monitor/
+!monitor/**
+!checkpoints/
+!checkpoints/lpbts_policy.pt
+!checkpoints/lpbts_critic.pt
+!checkpoints/SHA256SUMS
+!scripts/
+!scripts/task_api.py
+!scripts/task_worker.py
+!scripts/task_events.py
+!scripts/init_monitor_db.py
+**/__pycache__/
+**/*.pyc

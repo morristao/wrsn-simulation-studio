@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Taipei",
+  "base_commit": "2978dc29dc9a7d6f83e9c3bfab24cb854598a931",
+  "includes_uncommitted_worktree": true,
+  "simulation": {
+    "seed": 603,
+    "horizon": 200,
+    "edge_budget": 8,
+    "interval": 0.01
+  },
+  "integration": {
+    "default_services": [
+      "api",
+      "frontend",
+      "postgres",
+      "worker"
+    ],
+    "simulation": {
+      "job_id": "64f1b293-77be-4363-a6de-ce256f5d9b33",
+      "frames": 2,
+      "terminal_seq": 3
+    },
+    "manual_recovery": {
+      "failed_job": "5d27bf4f-e821-425e-831d-4d4cbd7c2e3e",
+      "new_job": "4e0d6894-f021-486f-a6e8-9588e1323564",
+      "same_key_same_id": true
+    },
+    "recreated_persistence": true,
+    "events_caught_up": {
+      "succeeded": 2,
+      "failed": 1,
+      "completed": 3,
+      "updated_at": "2026-12-06T14:46:40.362885+00:00",
+      "pending_publish": 0,
+      "pending_statistics": 0,
+      "actual_succeeded": 2,
+      "actual_failed": 1
+    },
+    "regression": ".............................................                            [100%]\n45 passed in 15.30s",
+    "passed": true
+  },
+  "local_deployment": {
+    "url": "http://127.0.0.1:8080",
+    "preserved_jobs": 3,
+    "demo_job": "29c489a5-0125-454b-989d-07b3abcd197d",
+    "sampled_frames": 2,
+    "events_enabled": false
+  },
+  "images": {
+    "wrsn-service:local": {
+      "id": "sha256:2fdb9440cc24e5492138f17fbf1ad0079a0fc17b6a5ddcefdfed244af5c6bcb2",
+      "size_bytes": 58362399
+    },
+    "wrsn-worker:local": {
+      "id": "sha256:e40ecebe46c8e58601ab01ab44b26c2a5cd8263a912b4a5cd38c56f46126e36d",
+      "size_bytes": 299345507
+    },
+    "wrsn-frontend:local": {
+      "id": "sha256:64ab072c5096969391647da6d6738d21bbc20589216f1015c8c2e37417805358",
+      "size_bytes": 28761423
+    }
+  },
+  "node_dom_contracts": "passed",
+  "kubernetes": "client dry-run passed; existing kind not redeployed",
+  "browser_qa": "not performed: browser access host unavailable and native control permission missing",
+  "source_sha256": {
+    "monitor/jobs.py": "d799fd3f88c6121004fa487c0ac2df3e2d282ff05435e8c65de7dc690a58301d",
+    "monitor/jobs_api.py": "a5cb3b864964765bed8a4572cef48a81a6c538a8bb5385220ae9ead8cd67f8c3",
+    "monitor/job_worker.py": "85f2133c3d692283254c7f4659183dc05d3c64d1ae1be6f2c6580d829f377cc2",
+    "monitor/job_events.py": "5d23e39bceafa29ec152223a7bd2b5a76bc9dd650d011d1829b8fa5363426522",
+    "monitor/database.py": "9592f32dc9ba67729ddbeee22b8f48c8c8f23fd8a29af5e2c0df6dabdaabb929",
+    "monitor/migrations/004_platform.sql": "d839a5c95f4a43356ecb1d2c14bf14e4197be26937e04e802106bf7b22531c21",
+    "monitor/platform.html": "97df6f256f4e6fb4d21824971c8f841644ab77358e2570d26fcc35b70b1c8db4",
+    "monitor/platform.js": "71ca2c4858f54196e83fc24fad741ec540c45c441d1c16b12c87439435b5c054",
+    "monitor/viewer.js": "e860957127d21123d0cc6cb17c41fae975428f354e447d7612e177900b5e1adc",
+    "monitor/settings.js": "7c6cb99f9404360d16a2768a8948662a047f013087379ca62e37d1e249817325",
+    "scripts/task_api.py": "caacd5ace9b1875541bc1a577cb006f0e87767ec14571cc13b9ffda7094663c5",
+    "scripts/k8s_local.py": "adc132d60d38a2e9284c585eba4ec0646770106b4564f8006f59500107cec956",
+    "scripts/check_kubernetes.py": "6029f8545e9bcb09a5fbe68ad7ff96b79be2f11fd298d9e31ef713aa1e1f98d6",
+    "compose.yaml": "bc598469724d1425bd764193483df56b3a9da999db894fe852d431b5a7bc68ad",
+    "docker/Dockerfile": "d3ba50f5a4907bad708f073240139203be390d6b6a1195e1996cdabd48a63284",
+    "docker/frontend/Dockerfile": "1ad9934386d335b2b06ba44764d130cbc56f2501ffdc202d1447ef5505bdd139",
+    "requirements-service.txt": "f06ae4fd1ba83087afb498488d36b857f212b08b63fad8bc6146c61a215082fd",
+    "requirements-monitor.txt": "70f4c0f5eb6be7b83b2ed65ccab33d384aed2e9f7fc3fe73d7816c245cb3c8d8",
+    "k8s/backend.yaml": "ed435fb06dcd27853802d68de2a19c7befd8084b41e9f55829220b9db9a7788f",
+    "k8s/frontend.yaml": "c3131afc6c1e2ce00cd4fc9c4150330f79d481e0d1a3c486c490a1c92e006b1a",
+    "tests/test_jobs.py": "5843b513d5ede878a6ccd5bf1b9f344b28d632abdba8f31c5ac3d7ff0ea605c1",
+    "tests/test_health.py": "57d72d9218065773eed74ad8da95e62cc851796baeec532c9a482170a6c829b3",
+    "tests/test_platform_ui.cjs": "d91574b750de8b720f496761cc027f810adefd501718cd7d0f395e7e28195198"
+  }
+}

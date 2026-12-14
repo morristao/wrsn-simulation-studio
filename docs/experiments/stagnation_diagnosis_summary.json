@@ -1,0 +1,277 @@
+{
+  "date": "2026-10-18",
+  "source_commit": "2978dc29dc9a7d6f83e9c3bfab24cb854598a931",
+  "runner": "scripts/run_stagnation_diagnosis.py",
+  "runner_sha256": "cd978a4601ccc8380c00f8113b89dab88fbdd96be580b791ab472d2ab2dcd057",
+  "selector_sha256": "fea381d3583f2c4047156fdac613dbaefe44a8c4d21f0ab85f406956a0a25106",
+  "criteria": {
+    "mean_arrival_energy_ratio_min": 0.99,
+    "projected_charge_gain_max_j": 5.0
+  },
+  "protocol": {
+    "edge_budget": 2048,
+    "pool_size": 8,
+    "search_depth_ceiling": 16,
+    "stagnation_guard": {
+      "actions": 24,
+      "max_advance_seconds": 30.0
+    },
+    "short_stop_targets_seconds": {
+      "uniform_701": 1046.1823373951383,
+      "clustered_900": 2116.8476049871942
+    }
+  },
+  "cases": [
+    {
+      "family": "uniform",
+      "seed": 701,
+      "filtered_result": "results/stagnation_diagnosis_v2/uniform_701_filtered.json",
+      "filtered_sha256": "3913d4498d95bc93e9bf20e8537cb207a4f0f869670e5552248e69fdb17efbfe",
+      "baseline_result": "results/node8_comparison_v2/episodes/uniform_701_node8.json",
+      "baseline_sha256": "045b9ca14f3d68465e998843a6a1043bf2803f2e26552637c14b12aac5847458",
+      "filtered_status": "short_horizon",
+      "filtered_stop_sim_time": 1094.2092822204106,
+      "filtered_decisions": 5,
+      "filtered_alive_at_stop": 1.0,
+      "filtered_sensor_received_energy_j": 390.85435243226857,
+      "filtered_movement_m": 585.3668983371107,
+      "filtered_unique_positions": 5,
+      "filtered_candidate_evaluations": 1131814,
+      "excluded_low_yield_candidates": 2343,
+      "excluded_fraction": 0.002070128130593896,
+      "root_excluded_per_decision": [
+        0,
+        1,
+        1,
+        4,
+        6
+      ],
+      "baseline_status": "stalled",
+      "baseline_stop_sim_time": 1046.1823373951383,
+      "baseline_decisions": 30,
+      "baseline_alive_at_stop": 1.0,
+      "baseline_sensor_received_energy_j": 355.5250356025706,
+      "baseline_movement_m": 731.8486495964139,
+      "baseline_last24_unique_actions": 1
+    },
+    {
+      "family": "clustered",
+      "seed": 900,
+      "filtered_result": "results/stagnation_diagnosis_v2/clustered_900_filtered.json",
+      "filtered_sha256": "0dddadf43fb0871934843c1e3d64e89bcbededc8cee061ab6f73674581346480",
+      "baseline_result": "results/node8_comparison_v2/episodes/clustered_900_node8.json",
+      "baseline_sha256": "8e54d4c0cedad940f69240e9364cf200a2ae7b7f6916ee899e437310c9140b3a",
+      "filtered_status": "short_horizon",
+      "filtered_stop_sim_time": 2132.8609748815634,
+      "filtered_decisions": 9,
+      "filtered_alive_at_stop": 0.992,
+      "filtered_sensor_received_energy_j": 612.362601758139,
+      "filtered_movement_m": 2148.9250186599543,
+      "filtered_unique_positions": 8,
+      "filtered_candidate_evaluations": 4843012,
+      "excluded_low_yield_candidates": 7184,
+      "excluded_fraction": 0.0014833743959337701,
+      "root_excluded_per_decision": [
+        0,
+        1,
+        1,
+        1,
+        3,
+        0,
+        3,
+        1,
+        3
+      ],
+      "baseline_status": "stalled",
+      "baseline_stop_sim_time": 2116.8476049871942,
+      "baseline_decisions": 35,
+      "baseline_alive_at_stop": 0.992,
+      "baseline_sensor_received_energy_j": 599.7136677659564,
+      "baseline_movement_m": 2166.9698447945666,
+      "baseline_last24_unique_actions": 1
+    }
+  ],
+  "run_index_sha256": "6a448e4098dda608da639c38e7aa25cc5778f4d31d5b88abf55eeace4d72d8d6",
+  "threshold_sweep": {
+    "thresholds_j": [
+      1,
+      5,
+      10
+    ],
+    "ratio_threshold": 0.99,
+    "cases": [
+      {
+        "family": "uniform",
+        "seed": 701,
+        "threshold_j": 1,
+        "result": "results/stagnation_diagnosis_1J/uniform_701_filtered.json",
+        "sha256": "c9b872c4ce3a4d08f49e108e94a47b89cdcea8eebb8f29485e1e1dae79e5371e",
+        "status": "short_horizon",
+        "stop_sim_time": 1077.0860896881743,
+        "decisions": 6,
+        "alive_at_stop": 1.0,
+        "sensor_received_energy_j": 376.1482503443774,
+        "movement_m": 683.5772192234089,
+        "unique_selected_positions": 6,
+        "candidate_evaluations": 1389811,
+        "excluded_candidates": 2329,
+        "excluded_fraction": 0.0016757674244915317,
+        "root_excluded_per_decision": [
+          0,
+          0,
+          1,
+          4,
+          2,
+          3
+        ]
+      },
+      {
+        "family": "uniform",
+        "seed": 701,
+        "threshold_j": 5,
+        "result": "results/stagnation_diagnosis_v2/uniform_701_filtered.json",
+        "sha256": "3913d4498d95bc93e9bf20e8537cb207a4f0f869670e5552248e69fdb17efbfe",
+        "status": "short_horizon",
+        "stop_sim_time": 1094.2092822204106,
+        "decisions": 5,
+        "alive_at_stop": 1.0,
+        "sensor_received_energy_j": 390.85435243226857,
+        "movement_m": 585.3668983371107,
+        "unique_selected_positions": 5,
+        "candidate_evaluations": 1131814,
+        "excluded_candidates": 2343,
+        "excluded_fraction": 0.002070128130593896,
+        "root_excluded_per_decision": [
+          0,
+          1,
+          1,
+          4,
+          6
+        ]
+      },
+      {
+        "family": "uniform",
+        "seed": 701,
+        "threshold_j": 10,
+        "result": "results/stagnation_diagnosis_10J/uniform_701_filtered.json",
+        "sha256": "c9319d45e769759e6bac536b10a6979bc16d01a3ae50a9b4bbe764fb2b062ce2",
+        "status": "short_horizon",
+        "stop_sim_time": 1094.2092822204106,
+        "decisions": 5,
+        "alive_at_stop": 1.0,
+        "sensor_received_energy_j": 390.85435243226857,
+        "movement_m": 585.3668983371107,
+        "unique_selected_positions": 5,
+        "candidate_evaluations": 1131814,
+        "excluded_candidates": 2343,
+        "excluded_fraction": 0.002070128130593896,
+        "root_excluded_per_decision": [
+          0,
+          1,
+          1,
+          4,
+          6
+        ]
+      },
+      {
+        "family": "clustered",
+        "seed": 900,
+        "threshold_j": 1,
+        "result": "results/stagnation_diagnosis_1J/clustered_900_filtered.json",
+        "sha256": "d05b39b7d7995fb78ef79e54062802b5d6f6c5d90a91fb20b7646f2f2869d54b",
+        "status": "short_horizon",
+        "stop_sim_time": 2193.4056629604006,
+        "decisions": 10,
+        "alive_at_stop": 0.992,
+        "sensor_received_energy_j": 642.0096820424303,
+        "movement_m": 2081.059945770875,
+        "unique_selected_positions": 9,
+        "candidate_evaluations": 5312281,
+        "excluded_candidates": 5805,
+        "excluded_fraction": 0.0010927509294030191,
+        "root_excluded_per_decision": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          3,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "family": "clustered",
+        "seed": 900,
+        "threshold_j": 5,
+        "result": "results/stagnation_diagnosis_v2/clustered_900_filtered.json",
+        "sha256": "0dddadf43fb0871934843c1e3d64e89bcbededc8cee061ab6f73674581346480",
+        "status": "short_horizon",
+        "stop_sim_time": 2132.8609748815634,
+        "decisions": 9,
+        "alive_at_stop": 0.992,
+        "sensor_received_energy_j": 612.362601758139,
+        "movement_m": 2148.9250186599543,
+        "unique_selected_positions": 8,
+        "candidate_evaluations": 4843012,
+        "excluded_candidates": 7184,
+        "excluded_fraction": 0.0014833743959337701,
+        "root_excluded_per_decision": [
+          0,
+          1,
+          1,
+          1,
+          3,
+          0,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "family": "clustered",
+        "seed": 900,
+        "threshold_j": 10,
+        "result": "results/stagnation_diagnosis_10J/clustered_900_filtered.json",
+        "sha256": "aec2087a6dea3f5dfc905f926091016375f25119c77e7b3bd7c9eb7372a34370",
+        "status": "short_horizon",
+        "stop_sim_time": 2132.8609748815634,
+        "decisions": 9,
+        "alive_at_stop": 0.992,
+        "sensor_received_energy_j": 612.362601758139,
+        "movement_m": 2148.9250186599543,
+        "unique_selected_positions": 8,
+        "candidate_evaluations": 4843012,
+        "excluded_candidates": 7184,
+        "excluded_fraction": 0.0014833743959337701,
+        "root_excluded_per_decision": [
+          0,
+          1,
+          1,
+          1,
+          3,
+          0,
+          3,
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  "run_indexes": {
+    "1": {
+      "path": "results/stagnation_diagnosis_1J/run_index.json",
+      "sha256": "46fce1ace7973499a26179e6691d0eaeb1d4f135cc47cac684ac548ab323ca63"
+    },
+    "10": {
+      "path": "results/stagnation_diagnosis_10J/run_index.json",
+      "sha256": "486534dd6ea12f231bb2eeb16887d8ab4a30eb56e65d9b6db375b8a1afde7eb1"
+    },
+    "5": {
+      "path": "results/stagnation_diagnosis_v2/run_index.json",
+      "sha256": "6a448e4098dda608da639c38e7aa25cc5778f4d31d5b88abf55eeace4d72d8d6"
+    }
+  }
+}

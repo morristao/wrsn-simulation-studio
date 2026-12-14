@@ -1,0 +1,3 @@
+# Optional local WebSocket monitor; release dependencies remain unchanged.
+-r requirements.txt
+-r requirements-service.txt
