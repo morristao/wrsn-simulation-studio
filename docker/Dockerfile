@@ -9,6 +9,7 @@ USER wrsn
 FROM service-deps AS service
 COPY monitor/ monitor/
 COPY scripts/task_api.py scripts/init_monitor_db.py scripts/
+COPY LICENSE ./
 CMD ["python", "scripts/task_api.py", "--host", "0.0.0.0"]
 
 FROM service AS events
@@ -33,5 +34,6 @@ COPY scripts/task_worker.py scripts/init_monitor_db.py scripts/
 COPY lpbts/ lpbts/
 COPY simulator/ simulator/
 COPY checkpoints/lpbts_policy.pt checkpoints/lpbts_critic.pt checkpoints/SHA256SUMS checkpoints/
+COPY LICENSE ./
 USER wrsn
 CMD ["python", "scripts/task_worker.py"]

@@ -1,5 +1,6 @@
 # Allow runtime inputs only; never send experiments or secrets to the builder.
 **
+!LICENSE
 !requirements.txt
 !requirements-monitor.txt
 !requirements-service.txt
