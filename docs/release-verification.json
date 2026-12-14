@@ -7,7 +7,7 @@
   "tests": {
     "passed": 45,
     "skipped": 0,
-    "seconds": 14.83,
+    "seconds": 13.74,
     "postgresql": true,
     "kafka": true
   },
@@ -24,6 +24,69 @@
     "fallback": 0,
     "completed": true
   },
-  "image_build": "in progress",
-  "browser_visual_qa": "unavailable: browser host unavailable and native control permission not granted"
+  "image_build": "passed locally on Linux arm64 and in GitHub CI on Linux x86_64",
+  "browser_visual_qa": "unavailable: browser host unavailable and native control permission not granted",
+  "code_commit": "08022b9565d89038c3c7d1b46ff94ddd47e876eb",
+  "ci": {
+    "conclusion": "success",
+    "run_id": 49309487043,
+    "url": "https://github.com/morristao/wrsn-simulation-studio/actions/runs/49309487043",
+    "platform": "Linux x86_64",
+    "tests_passed": 45,
+    "tests_skipped": 0,
+    "full_image_build": true,
+    "recreate_persistence": true,
+    "kafka_redelivery_deduplication": true,
+    "image_dependency_boundaries": true
+  },
+  "reproducibility": {
+    "numpy": "2.2.6",
+    "networkx": "2.8.8",
+    "cpu_torch_image": "2.15.0+cpu",
+    "reference_world_sha256": "9d58858cc64214852db9042e0d47dd450dcb2ec3ce9b6090da94c33495483bbf",
+    "reference_physics_sha256": "56b9f62186dca893632df69b6c23589ca6844f90041b6f7446aab9ba3c233bd1",
+    "regenerated_float_atol": 1e-12,
+    "reference_first_decision_candidates": 1250
+  },
+  "local_deployment": {
+    "base_url": "http://127.0.0.1:8080",
+    "recreate_persistence": "passed",
+    "profile_id": "8530283b-1d09-4fed-a001-784becd0146e",
+    "job_id": "4dbc384c-e4df-41b4-92b5-36cb3c781fa4",
+    "kafka_job_id": "88aec031-4a12-4999-b46c-810f5238469b",
+    "observed_deliveries": 2,
+    "completed_before_resend": 9,
+    "completed_after_resend": 9,
+    "worker_torch": "2.15.0+cpu",
+    "worker_numpy": "2.2.6",
+    "worker_networkx": "2.8.8",
+    "api_no_torch_numpy_kafka": true,
+    "worker_no_cuda_or_kafka": true,
+    "existing_data_volumes_preserved": true,
+    "statistics": {
+      "succeeded": 9,
+      "failed": 0,
+      "pending_publish": 0,
+      "pending_statistics": 0
+    },
+    "license_present_in_all_images": true
+  },
+  "local_images": {
+    "wrsn-service:local": {
+      "id": "sha256:65fea23a9d365dc65200d1766f4ffae8db8b2cb67d6e160880cf625fe69da991",
+      "docker_reported_bytes": 52573812
+    },
+    "wrsn-worker:local": {
+      "id": "sha256:18fbe8146c46dd58608232c1c2ccf8a52f3c78bed91959c28469978e688af310",
+      "docker_reported_bytes": 290522628
+    },
+    "wrsn-events:local": {
+      "id": "sha256:c38aa9cf030709285b0c51666d0c11aebde6feb0b37591159f218081ea0f8763",
+      "docker_reported_bytes": 58408057
+    },
+    "wrsn-frontend:local": {
+      "id": "sha256:35aa98780350ec0adf4ddf58a525480250dd07100e1811a80b5d738a147e9205",
+      "docker_reported_bytes": 28741892
+    }
+  }
 }

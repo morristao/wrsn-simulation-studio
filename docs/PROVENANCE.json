@@ -13,10 +13,16 @@
   "excluded_from_release": [
     "experiment outputs and result tables",
     "training and candidate-selector experiment code",
-    "Kubernetes teaching deployment"
+    "Kubernetes teaching deployment",
+    "platform-sensitive training scenario entry point"
   ],
   "checkpoints": {
     "checkpoints/lpbts_policy.pt": "0ce2ab972f121ca9b2581aeabf0f2bf1fcf65c605fc8f761943a778405b7ab74",
     "checkpoints/lpbts_critic.pt": "0153e2560ea6aaf324ad9492fd3a90a2c4c4aec61e7e50a052f90e5d68d2d51c"
-  }
+  },
+  "reference_world_fixture": "tests/fixtures/world_603.json",
+  "reference_world_sha256": "9d58858cc64214852db9042e0d47dd450dcb2ec3ce9b6090da94c33495483bbf",
+  "publication_repository": "https://github.com/morristao/wrsn-simulation-studio",
+  "publication_date": "2026-12-14",
+  "release_branch": "main"
 }

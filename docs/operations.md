@@ -61,7 +61,8 @@ API、Worker、events 分別使用 `wrsn-service:local`、`wrsn-worker:local`、
 
 ## 本機 Python 與測試
 
-先安裝 `requirements-dev.txt`。`DATABASE_URL` 可使用 PostgreSQL URL 或 libpq 連線字串。
+先依 README 安裝 `requirements-dev.txt`（Linux 先裝 CPU PyTorch）。
+`DATABASE_URL` 可使用 PostgreSQL URL 或 libpq 連線字串。
 `.env` 由 Compose 自動讀取；Python CLI 請在 shell 明確設定環境變數。
 
 ```bash

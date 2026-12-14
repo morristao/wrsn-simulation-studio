@@ -54,6 +54,11 @@ Kafka client 僅裝在選配事件映像。前端使用原生 JavaScript 與 Can
 
 ## 開發與驗證
 
+使用 Python 3.12。Linux 原生安裝時，建立虛擬環境後先安裝 CPU 版 PyTorch，
+再安裝開發依賴，避免帶入 CUDA 套件：
+`python -m pip install --index-url https://download.pytorch.org/whl/cpu --no-deps 'torch==2.15.0'`。
+macOS 可直接依下列步驟安裝；Docker 已自動處理 CPU 依賴。
+
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
@@ -68,4 +73,4 @@ node tests/test_platform_ui.cjs
 [操作與故障處理](docs/operations.md) · [驗證紀錄與限制](docs/verification.md) ·
 [來源與模型身分](docs/PROVENANCE.json) · [上游 LP-BTS 說明](docs/LP_BTS_UPSTREAM_README.md)
 
-MIT License。保留上游作者、授權與 frozen checkpoints；研究實驗與歷史紀錄保留於 `research/multi-charger` 分支。
+MIT License。保留上游作者、授權與 frozen checkpoints；完整研究快照保留在 Git 歷史的 `7027dfd`；本機另保留 `research/multi-charger` 分支。
