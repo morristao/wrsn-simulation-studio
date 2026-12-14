@@ -5,9 +5,6 @@ Paper protocol (sealed world, 30,000 s horizon), one world per seed:
     python scripts/evaluate.py --world-seeds 603 --out results/eval
     python scripts/evaluate.py --bank banks/confirmatory.json --worlds 0-4 --out results/eval
 
-Training scenario (seed-generated, 20,000 s horizon):
-    python scripts/evaluate.py --training-seeds 900 --out results/eval
-
 Each episode writes one JSON row; a summary line is printed per episode.
 """
 import os
@@ -33,13 +30,12 @@ def main():
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--world-seeds", help="generate central-setting worlds from these seeds, e.g. 600-629")
     src.add_argument("--bank", help="world bank JSON written by make_world_bank.py")
-    src.add_argument("--training-seeds", help="seed-generated training scenario(s), e.g. 900")
     ap.add_argument("--worlds", help="with --bank: world indices to run, e.g. 0-4 (default: all)")
     ap.add_argument("--policy", default=str(E.DEFAULT_POLICY))
     ap.add_argument("--critic", default=str(E.DEFAULT_CRITIC))
     ap.add_argument("--edge-budget", type=int, default=DEFAULT_CONFIG["edge_budget"])
     ap.add_argument("--horizon", type=float, default=None,
-                    help="seconds (default: 30000 for worlds, 20000 for the training scenario)")
+                    help="seconds (default: 30000)")
     ap.add_argument("--out", required=True, help="output directory for per-episode JSON rows")
     ap.add_argument("--keep-traces", action="store_true", help="store per-decision search traces")
     a = ap.parse_args()
@@ -49,19 +45,6 @@ def main():
     policy, critic = E.load_policy(a.policy), E.load_critic(a.critic)
     psha, csha = E.sha256_of(a.policy), E.sha256_of(a.critic)
     cfg = {"edge_budget": a.edge_budget}
-
-    if a.training_seeds:
-        for seed in parse_seeds(a.training_seeds):
-            row = E.run_training_episode(seed, policy, critic, config=cfg,
-                                         sim_time=a.horizon or 20000.0,
-                                         policy_sha=psha, critic_sha=csha)
-            if not a.keep_traces:
-                row.pop("traces", None)
-            (out / f"training_s{seed}.json").write_text(json.dumps(row))
-            print(json.dumps({"seed": seed, "survival": row["terminal_survival"],
-                              "movement": round(row["summary"]["movement"]),
-                              "decisions": row["decisions"], "secs": row["secs"]}), flush=True)
-        return
 
     if a.bank:
         bank = json.loads(Path(a.bank).read_text())

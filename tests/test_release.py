@@ -11,8 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import hashlib  # noqa: E402
 import json  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
 from lpbts import episodes as E, worlds as W  # noqa: E402
@@ -36,21 +36,45 @@ def test_confirmatory_world_is_reproduced():
             for s in w["sensors"]]
     assert hashlib.sha256(json.dumps(rows).encode()).hexdigest() == \
         "49d2299eb060c57e713b605a75de8867afc1772dd1a703e2ad745ff58f8ee7f2"
-    if int(np.__version__.split(".")[0]) >= 2:
-        # bit-exact with numpy >= 2 (numpy 1.x differs in the last ulp of the energies)
-        assert w["scenario_sha256"] == "9d58858cc64214852db9042e0d47dd450dcb2ec3ce9b6090da94c33495483bbf"
-        sim = W.build_world_simulator(w, LPBTSStrategy, {"policy": E.load_policy(), "critic": E.load_critic()})
-        assert W.physical_fingerprint(sim, w, horizon=W.HORIZON) == \
-            "56b9f62186dca893632df69b6c23589ca6844f90041b6f7446aab9ba3c233bd1"
+    reference = json.loads(Path(__file__).with_name('fixtures').joinpath('world_603.json').read_text())
+    assert reference['scenario_sha256'] == '9d58858cc64214852db9042e0d47dd450dcb2ec3ce9b6090da94c33495483bbf'
+    W.validate_scenario(reference)
+    W.validate_scenario(w)
+
+    # NumPy's uniform arithmetic differs by a few ulps on arm64 vs x86_64,
+    # even at the same pinned version. Check the entire realized world, not
+    # just the rounded sensor rows, and preserve the original sealed bytes.
+    def compare(actual, expected):
+        if isinstance(expected, dict):
+            assert actual.keys() == expected.keys()
+            for key in expected:
+                if key != 'scenario_sha256':
+                    compare(actual[key], expected[key])
+        elif isinstance(expected, list):
+            assert len(actual) == len(expected)
+            for left, right in zip(actual, expected):
+                compare(left, right)
+        elif isinstance(expected, float):
+            assert abs(actual - expected) <= 1e-12
+        else:
+            assert actual == expected
+
+    compare(w, reference)
+    assert W.generate_world(603, 'final_bank-central-confirmatory-3') == w
+    sim = W.build_world_simulator(reference, LPBTSStrategy, {'policy': E.load_policy(), 'critic': E.load_critic()})
+    assert W.physical_fingerprint(sim, reference, horizon=W.HORIZON) == \
+        '56b9f62186dca893632df69b6c23589ca6844f90041b6f7446aab9ba3c233bd1'
 
 
-def test_first_decision_on_training_scenario():
-    # the first root's candidate universe is a pure function of the seed
+def test_first_decision_on_sealed_reference_world():
+    # Exercise the shipped application's world, without platform-dependent
+    # spring-layout training geometry (training is outside this release).
     torch.set_num_threads(1)
-    row = E.run_training_episode(900, E.load_policy(), E.load_critic(),
-                                 config={"edge_budget": 64}, sim_time=50.0)
+    world = json.loads(Path(__file__).with_name('fixtures').joinpath('world_603.json').read_text())
+    row = E.run_world_episode(world, E.load_policy(), E.load_critic(),
+                             config={'edge_budget': 64}, horizon=50.0, keep_traces=True)
     first = row["traces"][0]
-    assert first["M"] == 2351
+    assert first["M"] == 1250
     assert first["unique_k"] <= 32
     assert first["search"]["edge_tokens"] >= 64
     assert row["fallback"] == 0

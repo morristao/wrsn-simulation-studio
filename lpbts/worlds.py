@@ -8,8 +8,10 @@ it receives byte-identical physics.
 
 ``CENTRAL`` is the paper's central setting. The paper's sealed confirmatory
 bank is ``generate_bank(seed_base=600, worlds=30,
-id_prefix="final_bank-central-confirmatory")``; its world 3 (seed 603) has
-scenario_sha256 ``9d58858cc642...`` (checked in ``tests/test_worlds.py``).
+id_prefix="final_bank-central-confirmatory")``. Its stored reference world 3
+(seed 603) has scenario_sha256 ``9d58858cc642...`` (``tests/test_release.py``).
+Seed regeneration can differ in the last floating-point digits across platforms;
+load the sealed world bytes when byte-identical physics is required.
 Evaluation uses a 30,000 s horizon.
 """
 from __future__ import annotations

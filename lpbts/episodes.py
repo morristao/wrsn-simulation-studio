@@ -13,7 +13,6 @@ import torch
 from alive_auc import alive_auc_from_logger
 
 from . import model as M
-from . import scenario as S
 from . import worlds as W
 from .strategy import DEFAULT_CONFIG, LPBTSStrategy
 
@@ -43,41 +42,6 @@ def load_critic(path=DEFAULT_CRITIC) -> M.ValueCritic:
 
 def summary_row(s):
     return {k: (float(s[k]) if s.get(k) is not None else None) for k in METRICS}
-
-
-def _static_arrays(sim):
-    return {
-        "sensor_positions": np.asarray([s.get_position() for s in sim.sensors], dtype=np.float32).tolist(),
-        "sensor_max_energies": np.asarray([s.get_max_energy() for s in sim.sensors], dtype=np.float32).tolist(),
-        "sensor_consumption_rates": np.asarray([s.get_base_consumption_rate() for s in sim.sensors],
-                                               dtype=np.float32).tolist(),
-    }
-
-
-def run_training_episode(seed: int, policy, critic, *, config=None, sim_time: float = S.HORIZON,
-                         record_full_root: bool = False, policy_sha: str = "", critic_sha: str = "") -> dict:
-    """LP-BTS on the seed-generated training scenario (250 sensors, T=20,000 s).
-
-    The returned row carries the per-decision search traces (root visit
-    distribution over the sampled arms, state snapshot) that the
-    teacher-free policy update and the critic trainer consume.
-    """
-    kwargs = {"policy": policy, "critic": critic, "record_full_root": record_full_root,
-              "policy_sha": policy_sha, "critic_sha": critic_sha, **(config or {})}
-    r = S.resolved_exp_for(S.SCALE, S.RATE, seed, sim_time)
-    sim = S.build_simulator(r, LPBTSStrategy, kwargs)
-    t0 = time.perf_counter()
-    sim.run()
-    secs = time.perf_counter() - t0
-    summary = sim.data_logger.get_summary(sim)
-    st = sim.route_strategy
-    return {"scenario": "training", "seed": int(seed), "rate": S.RATE, "horizon": float(sim_time),
-            "config": dict(st.cfg), "policy_sha": policy_sha, "critic_sha": critic_sha,
-            "summary": summary_row(summary),
-            "terminal_survival": float(summary["sensor_survival_rate"]),
-            "decisions": len(st.traces), "fallback": st.fallback_count, "secs": round(secs, 1),
-            "charging_range": float(r["UAV_CHARGING_RANGE"]),
-            **_static_arrays(sim), "traces": st.get_selection_trace()}
 
 
 def run_world_episode(world: dict, policy, critic, *, config=None, horizon: float = W.HORIZON,
@@ -122,4 +86,4 @@ def pin_threads(n: int = 1) -> None:
 
 
 __all__ = ["DEFAULT_CONFIG", "DEFAULT_POLICY", "DEFAULT_CRITIC", "load_policy", "load_critic",
-           "run_training_episode", "run_world_episode", "sha256_of", "pin_threads"]
+           "run_world_episode", "sha256_of", "pin_threads"]

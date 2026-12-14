@@ -1,9 +1,9 @@
 """Module-level simulator constants.
 
-Scenario builders (``lpbts/scenario.py``, ``lpbts/worlds.py``)
+The world builder (``lpbts/worlds.py``)
 pass every physical parameter explicitly; the values below are the defaults
 that the formula objects and the event loop read at runtime, and that
-``lpbts.scenario.apply_overrides_to_config`` overwrites per episode.
+the archived upstream training builder overwrote per episode.
 """
 import numpy as np
 
