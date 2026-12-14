@@ -82,22 +82,12 @@ class LPBTSStrategy(ChargingRouteStrategy):
             k=self.cfg["K"], tau=self.cfg["tau"], epsilon=self.cfg["epsilon"],
             c_puct=self.cfg["c_puct"], seed=self.cfg["seed"] + self.decision_count)
 
-    def _choose_committed_search_action(self, planner, action, root):
-        """Hook for opt-in self-play action sampling.
-
-        The released strategy remains deterministic: its planner's most-visit
-        action is returned untouched.  Experimental strategies may override
-        this after the MCTS target has been recorded.
-        """
-        return action
-
     def select_next_sensor_to_charge(self, charger, sensors):
         self.decision_count += 1
         t0 = time.perf_counter()
         state = self.state_adapter.extract_state(charger, sensors)
         planner = self._new_planner()
         action, root = planner.search(state)
-        action = self._choose_committed_search_action(planner, action, root)
         secs = time.perf_counter() - t0
         if action is None:
             self.fallback_count += 1
@@ -151,13 +141,6 @@ class LPBTSStrategy(ChargingRouteStrategy):
                        "root_visits": root.visit_count},
             "decision_secs": round(secs, 3),
         }
-        if rec.get("root_noise") is not None:
-            trace["search"]["root_noise"] = rec["root_noise"]
-        if "selfplay_action_temperature" in rec:
-            trace["search"]["selfplay_action_temperature"] = rec["selfplay_action_temperature"]
-            trace["search"]["selfplay_action_distribution"] = rec[
-                "selfplay_action_distribution"
-            ]
         if self.record_full_root and full:
             P = full["P"]; beta = full["beta"]
             top = np.argsort(-P)[:32]

@@ -3,6 +3,7 @@
 !requirements.txt
 !requirements-monitor.txt
 !requirements-service.txt
+!requirements-events.txt
 !docker/
 !docker/**
 !lpbts/

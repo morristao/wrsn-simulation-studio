@@ -1,3 +1,5 @@
+> 上游原始文件，保留作為來源說明。下列訓練指令與研究目錄屬於 [LP-BTS 上游](https://github.com/morristao/LP-BTS/tree/0a5bd7b3472aa62f78fdcd05679a48e9fc754cb8)；Studio 的啟動與檔案範圍請參考主 README。
+
 # LP-BTS: Learning-Guided Planning for One-to-Many Mobile Charging
 
 Code and frozen checkpoints for **LP-BTS** (Learning-guided Planning with Budgeted

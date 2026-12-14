@@ -8,8 +8,16 @@ USER wrsn
 
 FROM service-deps AS service
 COPY monitor/ monitor/
-COPY scripts/task_api.py scripts/init_monitor_db.py scripts/task_events.py scripts/
+COPY scripts/task_api.py scripts/init_monitor_db.py scripts/
 CMD ["python", "scripts/task_api.py", "--host", "0.0.0.0"]
+
+FROM service AS events
+USER root
+COPY requirements-events.txt ./
+RUN pip install -r requirements-events.txt
+COPY scripts/task_events.py scripts/
+USER wrsn
+CMD ["python", "scripts/task_events.py", "producer"]
 
 FROM service-deps AS worker-deps
 USER root

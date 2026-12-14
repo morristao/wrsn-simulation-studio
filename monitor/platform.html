@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-Hant" data-platform="jobs">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WRSN 任務平台</title>
+<title>WRSN Simulation Studio</title>
 <style>
 :root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#101823;color:#e9f1fb}*{box-sizing:border-box}body{max-width:1200px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;gap:20px;align-items:center}h1{font-size:1.7rem;margin:0}p{color:#b4c5d8}button{font:inherit;background:#20344b;color:inherit;border:1px solid #48617e;border-radius:8px;padding:8px 16px;cursor:pointer}button:disabled{opacity:.5}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.card,figure{background:#172536;border:1px solid #30445b;border-radius:12px;padding:18px;margin:0}.label{color:#b4c5d8;font-size:.9rem}.value{font-size:1.5rem;font-variant-numeric:tabular-nums}main{display:grid;grid-template-columns:2fr 1fr;gap:16px}canvas{width:100%;display:block}#map{aspect-ratio:1}#chart{aspect-ratio:1.6}figcaption{margin-top:12px;color:#b4c5d8}#details{overflow-wrap:anywhere;font-size:.9rem}#notice{color:#ffd18a}#cars{padding-left:20px}@media(max-width:760px){body{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}main{grid-template-columns:1fr}header{align-items:flex-start}}
 .settings{margin-top:28px}.settings-layout{display:grid;grid-template-columns:1fr 2fr;gap:20px}.settings label{display:block;margin:8px 0}.settings input,.settings textarea{display:block;width:100%;font:inherit;background:#101823;color:inherit;border:1px solid #48617e;border-radius:6px;padding:8px}.settings fieldset{border:0;padding:0;min-width:0}.settings nav{display:flex;gap:8px;flex-wrap:wrap}#settings-list{display:grid;gap:8px;margin:12px 0}#settings-command{white-space:pre-wrap;overflow-wrap:anywhere}#settings-message{color:#ffd18a}@media(max-width:760px){.settings-layout{grid-template-columns:1fr}}
 </style>
-<header><div><h1>WRSN 任務平台</h1><p>LP-BTS · 單充電器 · 設定、執行、回放與復原</p></div><button id="refresh-jobs">重新整理任務</button></header>
+<header><div><h1>WRSN Simulation Studio</h1><p>LP-BTS · 單充電器 · 設定、執行、回放與復原</p></div><button id="refresh-jobs">重新整理任務</button></header>
 <div role="status" aria-live="polite" id="connection">請提交或選取任務</div>
 <section class="card settings">
 <h2>任務歷史與疑似卡住任務</h2>

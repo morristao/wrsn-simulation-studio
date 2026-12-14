@@ -25,7 +25,7 @@ import torch  # noqa: E402
 
 from lpbts import episodes as E, worlds as W  # noqa: E402
 from lpbts.strategy import DEFAULT_CONFIG  # noqa: E402
-from lpbts.training import parse_seeds  # noqa: E402
+from lpbts.seeds import parse_seeds  # noqa: E402
 
 
 def main():

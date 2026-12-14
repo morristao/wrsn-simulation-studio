@@ -1,0 +1,3 @@
+-r requirements-monitor.txt
+-r requirements-events.txt
+pytest>=8,<10

@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 venv/
 .env
+.env.*
+!.env.example
 .k8s-local/
 .DS_Store
 .pytest_cache/
@@ -14,3 +16,6 @@ results/
 banks/
 checkpoints/trained/
 *.log
+*.tar
+.coverage
+htmlcov/

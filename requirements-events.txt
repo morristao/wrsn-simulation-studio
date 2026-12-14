@@ -1,0 +1,2 @@
+# Only the optional Kafka producer and statistics consumer need this client.
+confluent-kafka>=2.6,<3

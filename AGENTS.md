@@ -1,6 +1,7 @@
 # Project scope
 
-This is an independent Multi Charger research repository derived from LP-BTS.
+WRSN Simulation Studio is a visual simulation system derived from LP-BTS.
+The release branch contains the application runtime; research/multi-charger preserves experiments and history.
 The inherited runtime currently implements the single-charger release only.
 Read README.md and docs/LP_BTS_UPSTREAM_README.md before changing behavior.
 

@@ -1,1 +1,1 @@
-"""Planning states, stop-point search environment and the teacher MCTS."""
+"""Planning states and the stop-point search environment used by LP-BTS."""

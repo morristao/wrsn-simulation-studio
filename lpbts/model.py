@@ -103,49 +103,6 @@ def build_features(state, candidate_xy=None, device=None):
             "candidate_sensor_mask": t(in_range, torch.bool)}
 
 
-def build_candidate_features(state, candidate_xy, device=None):
-    """Candidate-only tensors for a state that has already been encoded.
-
-    Unlike :func:`build_features`, this deliberately skips construction of the
-    sensor kNN graph.  It supports lazy policy expansion in the unified model:
-    encode the leaf once for its value, then build these tensors only if MCTS
-    later revisits and expands that leaf.
-    """
-    pos = np.asarray(state.sensor_positions, dtype=np.float32)
-    energy = np.asarray(state.sensor_energies, dtype=np.float32)
-    maximum = np.maximum(np.asarray(state.sensor_max_energies, dtype=np.float32), 1e-6)
-    alive = np.asarray(state.sensor_alive, dtype=bool)
-    charger = np.asarray(state.charger_position, dtype=np.float32)
-    n = len(pos)
-    deficit = 1.0 - energy / maximum
-    coords = np.asarray(candidate_xy, dtype=np.float32).reshape(-1, 2)
-    csd = np.linalg.norm(coords[:, None, :] - pos[None, :, :], axis=2)
-    in_range = (csd <= RANGE) & alive[None, :]
-    candidate = np.stack((
-        coords[:, 0] / FIELD,
-        coords[:, 1] / FIELD,
-        np.linalg.norm(coords - charger, axis=1) / FIELD,
-        in_range.sum(1) / max(1, n),
-        (in_range.sum(1) > 0).astype(np.float32),
-        (in_range * deficit[None, :]).sum(1) / max(1, n),
-    ), 1)
-    relation = (pos[None, :, :] - coords[:, None, :]) / FIELD
-    candidate_sensor = np.concatenate((
-        relation,
-        in_range[:, :, None].astype(np.float32),
-        csd[:, :, None] / FIELD,
-        np.broadcast_to(deficit, (len(coords), n))[:, :, None],
-    ), -1)
-    tensor = lambda value, dtype=torch.float32: torch.as_tensor(
-        value, dtype=dtype, device=device
-    )
-    return {
-        "candidate": tensor(candidate),
-        "candidate_sensor": tensor(candidate_sensor),
-        "candidate_sensor_mask": tensor(in_range, torch.bool),
-    }
-
-
 class _Encoder(nn.Module):
     def __init__(self, width=64, heads=4):
         super().__init__()

@@ -111,6 +111,11 @@ services:
 
   event-producer:
     <<: *app
+    image: wrsn-events:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: events
     profiles: [events]
     environment:
       DATABASE_URL: "host=postgres port=5432 dbname=wrsn_monitor user=wrsn"
@@ -126,6 +131,11 @@ services:
 
   statistics-consumer:
     <<: *app
+    image: wrsn-events:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: events
     profiles: [events]
     environment:
       DATABASE_URL: "host=postgres port=5432 dbname=wrsn_monitor user=wrsn"

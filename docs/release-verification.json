@@ -1,0 +1,29 @@
+{
+  "project": "WRSN Simulation Studio",
+  "date": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "source_research_commit": "7027dfd",
+  "runtime_scope": "single-charger LP-BTS with visual task platform",
+  "tests": {
+    "passed": 45,
+    "skipped": 0,
+    "seconds": 14.83,
+    "postgresql": true,
+    "kafka": true
+  },
+  "node_dom_contracts": "passed",
+  "cli_help": {
+    "passed": 9
+  },
+  "evaluation": {
+    "seed": 603,
+    "sensor_count": 250,
+    "horizon": 200,
+    "edge_budget": 2048,
+    "decisions": 1,
+    "fallback": 0,
+    "completed": true
+  },
+  "image_build": "in progress",
+  "browser_visual_qa": "unavailable: browser host unavailable and native control permission not granted"
+}

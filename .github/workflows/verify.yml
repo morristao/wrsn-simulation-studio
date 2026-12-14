@@ -33,7 +33,7 @@ jobs:
       - name: Install test dependencies
         run: |
           python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.1'
-          python -m pip install -r requirements-monitor.txt pytest
+          python -m pip install -r requirements-dev.txt
           python -m pip check
       - name: Build and start the complete platform
         run: docker compose --profile events up -d --build --wait --wait-timeout 180
@@ -43,6 +43,10 @@ jobs:
           node tests/test_platform_ui.cjs
           python scripts/check_compose.py --recreate
           python scripts/check_kafka_events.py
+      - name: Check image dependency boundaries
+        run: |
+          docker compose exec -T api python -c "from importlib.util import find_spec; assert all(find_spec(name) is None for name in ('torch', 'numpy', 'confluent_kafka'))"
+          docker compose exec -T worker python -c "import torch, numpy, networkx; from importlib.util import find_spec; assert find_spec('confluent_kafka') is None"
       - name: Show service logs on failure
         if: failure()
         run: docker compose --profile events logs --tail 100

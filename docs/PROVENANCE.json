@@ -4,5 +4,19 @@
   "source_repository": "../LP-BTS",
   "source_commit": "0a5bd7b3472aa62f78fdcd05679a48e9fc754cb8",
   "initial_runtime_scope": "single-charger LP-BTS; multi-charger not implemented",
-  "copy_method": "git clone --no-hardlinks; origin removed"
+  "copy_method": "git clone --no-hardlinks; origin removed",
+  "project": "WRSN Simulation Studio",
+  "upstream_url": "https://github.com/morristao/LP-BTS",
+  "upstream_commit": "0a5bd7b3472aa62f78fdcd05679a48e9fc754cb8",
+  "research_snapshot_commit": "7027dfdc070c21d23f68322787d3a1179ec7b3f5",
+  "release_scope": "Visual frontend, API, durable simulation worker, PostgreSQL; optional Kafka. Single-charger frozen LP-BTS only.",
+  "excluded_from_release": [
+    "experiment outputs and result tables",
+    "training and candidate-selector experiment code",
+    "Kubernetes teaching deployment"
+  ],
+  "checkpoints": {
+    "checkpoints/lpbts_policy.pt": "0ce2ab972f121ca9b2581aeabf0f2bf1fcf65c605fc8f761943a778405b7ab74",
+    "checkpoints/lpbts_critic.pt": "0153e2560ea6aaf324ad9492fd3a90a2c4c4aec61e7e50a052f90e5d68d2d51c"
+  }
 }
