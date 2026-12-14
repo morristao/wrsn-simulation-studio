@@ -32,7 +32,7 @@ jobs:
           node-version: '22'
       - name: Install test dependencies
         run: |
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.1'
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu --no-deps 'torch==2.15.0'
           python -m pip install -r requirements-dev.txt
           python -m pip check
       - name: Build and start the complete platform

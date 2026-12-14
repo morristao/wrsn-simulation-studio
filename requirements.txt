@@ -1,5 +1,5 @@
 # Tested: Python 3.9 and 3.12; torch 2.8 (macOS arm64) and 2.13 (Linux aarch64); networkx 2.8.
 # numpy >= 2 regenerates the paper's evaluation worlds bit-exactly (numpy 1.x differs in the last ulp).
-numpy>=2.0
+numpy==2.2.6
 torch>=2.1
-networkx>=2.8
+networkx==2.8.8

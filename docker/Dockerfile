@@ -24,7 +24,7 @@ USER root
 COPY requirements.txt ./
 # Frozen networks are used for inference during simulation; no online training.
 # Keep large dependency layers before source COPY so code edits reuse this cache.
-RUN pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.1' \
+RUN pip install --index-url https://download.pytorch.org/whl/cpu --no-deps 'torch==2.15.0' \
     && pip install -r requirements.txt
 
 FROM worker-deps AS worker
